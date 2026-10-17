@@ -1,0 +1,8 @@
+@Fitloom.Api_HostAddress = http://localhost:5000
+
+POST {{Fitloom.Api_HostAddress}}/api/designs
+Content-Type: application/json
+
+{
+  "description": "Dark green festive outfit with a fitted blouse and flowing skirt"
+}
