@@ -1,7 +1,7 @@
 # Fitloom — Complete Development Architecture
 
 **Document type:** Engineering architecture and implementation reference  
-**Status:** Initial architecture baseline; update through documented decisions  
+**Status:** Phase 2 architecture baseline; update through documented decisions
 **Product:** AI-assisted custom clothing, with standard retail commerce as a later module.
 
 ---
@@ -294,7 +294,7 @@ ConnectionStrings:FitloomDb
 Example shape, not a real password:
 
 ```text
-Host=localhost;Port=5432;Database=fitloom_dev;Username=postgres;Password=<local-password>
+Host=localhost;Port=5432;Database=fitloom;Username=postgres;Password=<local-password>
 ```
 
 ### Deployed environments
@@ -504,14 +504,14 @@ Known state as of 2026-10-17:
 - CORS permits only configured exact frontend origins. Local Vite development uses the same-origin API proxy.
 - Backend xUnit tests cover design creation, whitespace trimming, generated IDs, retrieval/listing, and request validation.
 - Frontend lint/build and backend build/unit tests pass. The complete create/read/list/validation flow was smoke-tested through Vite against a disposable PostgreSQL instance.
-- A `ConnectionStrings:FitloomDb` User Secret key exists, but the configured value failed PostgreSQL authentication when checked. Its value was not displayed. The `fitloom_dev` database and its schema therefore remain unverified; do not apply migrations until credentials and current schema are confirmed.
+- A `ConnectionStrings:FitloomDb` User Secret key exists, but the configured value failed PostgreSQL authentication when checked. Its value was not displayed. The `fitloom` database and its schema therefore remain unverified; do not apply migrations until credentials and current schema are confirmed.
 - The migration chain retains the original initial migration and adds a schema-alignment migration. If the initial UUID schema has already been applied, the alignment migration preserves descriptions and timestamps while assigning new integer IDs; back up the database before applying it.
 - A Docker PostgreSQL setup is provided; it requires a private password in an ignored `.env` file. Docker Desktop was unavailable during verification.
 - This workspace is not currently a Git repository.
 
 Next implementation sequence:
 1. Correct the local `ConnectionStrings:FitloomDb` User Secret privately and verify it without printing its value.
-2. Confirm that `fitloom_dev` exists and inspect the current migration/schema state before applying the pending ID/text schema alignment.
+2. Confirm that `fitloom` exists and inspect the current migration/schema state before applying the pending ID/text schema alignment.
 3. Apply migrations to the development database and verify the API using Swagger and the frontend.
 4. Decide whether and when to initialize Git; do not commit secrets.
 

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fitloom Pose Guidance Dataset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "rightsBasis",
+    "participantSplitPolicy",
+    "samples"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "datasetId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+    },
+    "rightsBasis": {
+      "const": "separately-consented-fitloom-study"
+    },
+    "consentProtocolVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participantSplitPolicy": {
+      "const": "participant-disjoint"
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/sample"
+      }
+    }
+  },
+  "$defs": {
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sampleId",
+        "participantId",
+        "imagePath",
+        "split",
+        "view",
+        "quality",
+        "keypoints"
+      ],
+      "properties": {
+        "sampleId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "participantId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "imagePath": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?![A-Za-z]:)[^\\\\]+$"
+        },
+        "split": {
+          "type": "string",
+          "enum": [
+            "train",
+            "validation",
+            "test"
+          ]
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right",
+            "unknown"
+          ]
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headVisible",
+            "feetVisible",
+            "centered",
+            "armsSeparated",
+            "neutralStance"
+          ],
+          "properties": {
+            "headVisible": {
+              "type": "boolean"
+            },
+            "feetVisible": {
+              "type": "boolean"
+            },
+            "centered": {
+              "type": "boolean"
+            },
+            "armsSeparated": {
+              "type": "boolean"
+            },
+            "neutralStance": {
+              "type": "boolean"
+            }
+          }
+        },
+        "keypoints": {
+          "type": "array",
+          "minItems": 17,
+          "maxItems": 17,
+          "items": {
+            "$ref": "#/$defs/keypoint"
+          }
+        }
+      }
+    },
+    "keypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "visibility"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "visibility": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    }
+  }
+}

@@ -2,8 +2,10 @@
 
 **Document type:** Product and engineering delivery roadmap  
 **Status:** Living source of truth  
-**Current implementation stage:** Development environment and backend foundation  
+**Current implementation stage:** Phase 2 foundations implemented; validated 3D reconstruction and accuracy evidence remain incomplete
 **Primary goal:** Build, validate, launch, and iteratively grow Fitloom, an AI-assisted custom-clothing product.
+
+**Current implementation note:** The frontend includes a mobile-first home/catalogue flow, existing user-provided Lehenga image references and a written design brief backed by the existing design API, session-only measurement and tailor-draft flows, and a design journal. The provided Lehenga images are only assigned to the Lehenga category; source/licence metadata was not included and permission must be confirmed before public release. The prototype has no private user journals; measurements and correction notes are session-only and unverified. AI image generation, payments, real booking, and measurement persistence/verification are not implemented. Sample catalogue content is not current inventory. The Day 3 screens have not been verified against Figma source assets because no export was available in the workspace. Preview/fit evidence templates and limitations are documented in `docs/validation/`. The user's separate database script is not part of this implementation or validation.
 
 ---
 
@@ -502,7 +504,7 @@ Keep this section current. Use `Not started`, `In progress`, `Blocked`, or `Done
 Continue from the actual local state; do not restart or recreate existing projects without checking them first.
 
 1. Correct the local `ConnectionStrings:FitloomDb` User Secret privately; the current value did not authenticate to the running PostgreSQL server.
-2. Confirm `fitloom_dev` exists and inspect its migration/schema state before applying any migration.
+2. Confirm `fitloom` exists and inspect its migration/schema state before applying any migration.
 3. Run the updated migration against that database after confirming it is safe to do so.
 4. Start the API and frontend using the README instructions; verify Swagger, `GET /health`, design creation, list, and retrieval.
 5. Confirm the repository/Git setup and keep the two root planning documents as the sources of truth.

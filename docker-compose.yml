@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: fitloom_dev
+      POSTGRES_DB: fitloom
       POSTGRES_USER: fitloom
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your ignored .env file}
     ports:
@@ -10,7 +10,7 @@ services:
     volumes:
       - fitloom-postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fitloom -d fitloom_dev"]
+      test: ["CMD-SHELL", "pg_isready -U fitloom -d fitloom"]
       interval: 5s
       timeout: 5s
       retries: 5

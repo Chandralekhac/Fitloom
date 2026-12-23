@@ -1,4 +1,5 @@
 using Fitloom.Api.Data;
+using Fitloom.Api.Configuration;
 using Fitloom.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,8 +8,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddProblemDetails();
 builder.Services.AddHealthChecks();
 builder.Services.AddScoped<IDesignService, DesignService>();
+builder.Services.AddScoped<IProductCatalogService, ProductCatalogService>();
+builder.Services.AddScoped<IMeasurementProfileService, MeasurementProfileService>();
+builder.Services.AddSingleton<IMeasurementCatalogueService, MeasurementCatalogueService>();
+builder.Services.AddSingleton<ICaptureReadinessService, CaptureReadinessService>();
+builder.Services.AddSingleton<IMeasurementCalculationService, MeasurementCalculationService>();
+builder.Services.Configure<ProductImageOptions>(
+    builder.Configuration.GetSection(ProductImageOptions.SectionName));
+builder.Services.Configure<MeasurementCatalogueOptions>(
+    builder.Configuration.GetSection(MeasurementCatalogueOptions.SectionName));
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
     ?? [];
 builder.Services.AddCors(options =>
@@ -31,6 +42,8 @@ builder.Services.AddDbContext<FitloomDbContext>(options =>
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
@@ -47,3 +60,5 @@ app.MapControllers();
 app.MapHealthChecks("/health");
 
 app.Run();
+
+public partial class Program { }

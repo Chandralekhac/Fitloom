@@ -1,0 +1,6 @@
+[project]
+name = "fitloom-pose-guidance-data"
+version = "0.1.0"
+description = "Private dataset validation tools for Fitloom pose guidance"
+requires-python = ">=3.11"
+dependencies = []

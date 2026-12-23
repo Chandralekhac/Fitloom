@@ -7,6 +7,13 @@
 # Node
 **/node_modules/
 **/dist/
+**/__pycache__/
+*.py[cod]
+
+# Fitloom pose-model datasets and generated artifacts
+/ml/pose-guidance/data/
+/ml/pose-guidance/runs/
+/ml/pose-guidance/models/
 
 # Local configuration and secrets
 **/appsettings.Development.local.json

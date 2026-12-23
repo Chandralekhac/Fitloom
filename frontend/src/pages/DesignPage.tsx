@@ -3,7 +3,7 @@ import { createDesign } from '../services/designs'
 import type { Design } from '../types/design'
 
 const examples = [
-  'A dark green festive outfit with a fitted blouse and flowing skirt',
+  'A dramatic beige festive outfit with a fitted blouse and flowing skirt',
   'A relaxed linen shirt dress with a softly gathered waist',
   'A tailored jacket with sculpted shoulders and a cropped silhouette',
 ]
